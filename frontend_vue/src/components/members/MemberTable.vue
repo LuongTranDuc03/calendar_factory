@@ -124,7 +124,7 @@ const formatDate = (dateString) => {
             <button @click="emit('openEditModal', member)" class="text-textSecondary hover:text-accentPrimary hover:bg-accentPrimary/10 p-2 rounded-lg transition-all mr-1" title="Chỉnh sửa">
               <i class='bx bx-edit-alt text-lg'></i>
             </button>
-            <button @click="emit('openDeleteModal', member)" class="text-textSecondary hover:text-red-400 hover:bg-red-400/10 p-2 rounded-lg transition-all" title="Xóa">
+            <button v-if="memberType === 'members-alumni'" @click="emit('openDeleteModal', member)" class="text-textSecondary hover:text-red-400 hover:bg-red-400/10 p-2 rounded-lg transition-all" title="Xóa">
               <i class='bx bx-trash text-lg'></i>
             </button>
           </td>

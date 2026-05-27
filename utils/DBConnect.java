@@ -1,4 +1,4 @@
-package com.ptpm.calendar.utils;
+package utils;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class DBConnect {
     private static final String URL = "jdbc:mysql://localhost:3306/calendar_factory";
     private static final String USER = "root"; // Update with your DB username
-    private static final String PASSWORD = "123456"; // Update with your DB password
+    private static final String PASSWORD = ""; // Update with your DB password
 
     public static Connection getConnection() {
         Connection connection = null;
@@ -29,5 +29,6 @@ public class DBConnect {
     public static void main(String[] args) {
         // Test connection
         getConnection();
+        
     }
 }

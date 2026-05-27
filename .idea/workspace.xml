@@ -4,15 +4,45 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="741e55ac-85b6-46b8-a640-64e551a334cb" name="Changes" comment="" />
+    <list default="true" id="741e55ac-85b6-46b8-a640-64e551a334cb" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ptpm/calendar/CalendarFactoryApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ptpm/calendar/CalendarFactoryApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ptpm/calendar/entity/Member.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ptpm/calendar/entity/Member.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ptpm/calendar/entity/Schedule.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/ptpm/calendar/entity/Schedule.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/ptpm/calendar/utils/DBConnect.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/src/App.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/src/App.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/src/components/Header.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/src/components/Header.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/src/components/Sidebar.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/src/components/Sidebar.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/src/components/members/MemberToolbar.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/src/components/members/MemberToolbar.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/src/components/members/modals/AddMemberModal.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/src/components/members/modals/AddMemberModal.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/src/components/members/modals/DeleteMemberModal.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/src/components/members/modals/DeleteMemberModal.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/src/components/members/modals/DetailsMemberModal.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/src/components/members/modals/DetailsMemberModal.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/src/components/members/modals/EditMemberModal.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/src/components/members/modals/EditMemberModal.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/src/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/src/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/src/views/Members.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/src/views/Members.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend_vue/src/views/Schedule.vue" beforeDir="false" afterPath="$PROJECT_DIR$/frontend_vue/src/views/Schedule.vue" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 2
-}]]></component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HttpClientOnboardingState">{
+  &quot;isOnboardingCommentShown&quot;: true
+}</component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
   <component name="ProjectId" id="3EApaRLd9BH1bM42gUGJpGoychF" />
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
@@ -20,8 +50,17 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.DBConnect.executor": "Run",
+    "HTTP Request.generated-requests | #1.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.CalendarFactoryApplication.executor": "Run",
+    "Spring Boot.SpringBoot.executor": "Run",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "D:/XuongPTPM/Calendar_factory",
     "node.js.detected.package.eslint": "true",
@@ -30,28 +69,94 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
+    "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
     "settings.editor.selected.configurable": "com.poratu.idea.plugins.tomcat.setting.TomcatServersConfigurable",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunDashboard">
+    <option name="configurationStatuses">
+      <map>
+        <entry key="HttpClient.HttpRequestRunConfigurationType">
+          <value>
+            <map>
+              <entry key="generated-requests | #1" value="STOPPED" />
+            </map>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="RunManager" selected="Spring Boot.CalendarFactoryApplication">
     <configuration name="DBConnect" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="utils.DBConnect" />
-      <module name="Calendar_factory" />
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="utils.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
+      <extension name="net.ashald.envfile">
+        <option name="IS_ENABLED" value="false" />
+        <option name="IS_SUBST" value="false" />
+        <option name="IS_PATH_MACRO_SUPPORTED" value="false" />
+        <option name="IS_IGNORE_MISSING_FILES" value="false" />
+        <option name="IS_ENABLE_EXPERIMENTAL_INTEGRATIONS" value="false" />
+        <ENTRIES>
+          <ENTRY IS_ENABLED="true" PARSER="runconfig" IS_EXECUTABLE="false" />
+        </ENTRIES>
+      </extension>
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="generated-requests | #1" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$APPLICATION_CONFIG_DIR$/scratches/generated-requests.http" executionIdentifier="#1" runType="Run single request">
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <configuration name="CalendarFactoryApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="calendar_factory" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.ptpm.calendar.CalendarFactoryApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SpringBoot" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <option name="ALTERNATIVE_JRE_PATH" value="C:/Program Files/Java/jdk-17" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <option name="SPRING_BOOT_MAIN_CLASS" />
+      <extension name="net.ashald.envfile">
+        <option name="IS_ENABLED" value="false" />
+        <option name="IS_SUBST" value="false" />
+        <option name="IS_PATH_MACRO_SUPPORTED" value="false" />
+        <option name="IS_IGNORE_MISSING_FILES" value="false" />
+        <option name="IS_ENABLE_EXPERIMENTAL_INTEGRATIONS" value="false" />
+        <ENTRIES>
+          <ENTRY IS_ENABLED="true" PARSER="runconfig" IS_EXECUTABLE="false" />
+        </ENTRIES>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.DBConnect" />
+      <item itemvalue="HTTP Request.generated-requests | #1" />
+      <item itemvalue="Spring Boot.CalendarFactoryApplication" />
+      <item itemvalue="Spring Boot.SpringBoot" />
+    </list>
     <recent_temporary>
       <list>
+        <item itemvalue="HTTP Request.generated-requests | #1" />
         <item itemvalue="Application.DBConnect" />
       </list>
     </recent_temporary>
@@ -71,7 +176,12 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1779631291306</updated>
-      <workItem from="1779631292774" duration="3001000" />
+      <workItem from="1779631292774" duration="3592000" />
+      <workItem from="1779668228243" duration="1239000" />
+      <workItem from="1779681884625" duration="2798000" />
+      <workItem from="1779728608935" duration="670000" />
+      <workItem from="1779797760487" duration="240000" />
+      <workItem from="1779822445124" duration="1944000" />
     </task>
     <servers />
   </component>

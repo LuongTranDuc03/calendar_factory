@@ -1,60 +1,49 @@
 package com.ptpm.calendar.entity;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "members")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Member {
-    private int id;
-    private String name;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "student_id", unique = true, nullable = false)
+    private String studentId;
+
+    @Column(name = "full_name", nullable = false)
+    private String fullName;
+
     private String email;
-    private String role;
-    private String status;
+    private String major;
+    
+    @Column(name = "position_role")
+    private String position; // Dev, Test, Design...
+    
+    private String role; // Member, Leader
+    private String level; // Trình độ: lv 1, lv 2, Chính thức
+    private String color; // Màu thẻ trên lịch
+    private String status; // Hoạt động, Đã nghỉ...
 
-    public Member() {
-    }
+    // Additional fields mapped from UI requirements
+    private String semester;
+    private String phone;
+    private String address;
+    private String hometown;
+    private Double gpa;
+    
+    @Column(columnDefinition = "TEXT")
+    private String projects;
 
-    public Member(int id, String name, String email, String role, String status) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.role = role;
-        this.status = status;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
-        this.role = role;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
+    @Column(name = "leave_date")
+    private String leaveDate;
 }

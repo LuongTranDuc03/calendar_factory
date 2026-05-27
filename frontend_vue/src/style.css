@@ -1,33 +1,64 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bgMain: #0B0F19;
-  --color-bgSidebar: rgba(15, 23, 42, 0.7);
-  --color-bgPanel: rgba(30, 41, 59, 0.6);
-  --color-bgHover: rgba(51, 65, 85, 0.8);
-  --color-accentPrimary: #6366F1;
-  --color-accentSecondary: #8B5CF6;
-  --color-textPrimary: #F8FAFC;
-  --color-textSecondary: #94A3B8;
-  --color-borderColor: rgba(255, 255, 255, 0.08);
+  --color-bgMain: var(--bg-main-color, #0B0F19);
+  --color-bgSidebar: var(--bg-sidebar-color, rgba(15, 23, 42, 0.7));
+  --color-bgPanel: var(--bg-panel-color, rgba(30, 41, 59, 0.6));
+  --color-bgHover: var(--bg-hover-color, rgba(51, 65, 85, 0.8));
+  --color-accentPrimary: var(--accent-primary-color, #6366F1);
+  --color-accentSecondary: var(--accent-secondary-color, #8B5CF6);
+  --color-textPrimary: var(--text-primary-color, #F8FAFC);
+  --color-textSecondary: var(--text-secondary-color, #94A3B8);
+  --color-borderColor: var(--border-color-val, rgba(255, 255, 255, 0.08));
+}
+
+:root {
+  --bg-main-color: #1E293B;
+  --bg-sidebar-color: rgba(15, 23, 42, 0.45);
+  --bg-panel-color: rgba(30, 41, 59, 0.5);
+  --bg-hover-color: rgba(71, 85, 105, 0.4);
+  --accent-primary-color: #6366F1;
+  --accent-secondary-color: #8B5CF6;
+  --text-primary-color: #E2E8F0;
+  --text-secondary-color: #94A3B8;
+  --border-color-val: rgba(255, 255, 255, 0.06);
+  --bg-orb1: rgba(99, 102, 241, 0.08);
+  --bg-orb2: rgba(139, 92, 246, 0.08);
+}
+
+html.theme-light {
+  --bg-main-color: #F8FAFC;
+  --bg-sidebar-color: rgba(255, 255, 255, 0.65);
+  --bg-panel-color: rgba(255, 255, 255, 0.8);
+  --bg-hover-color: rgba(241, 245, 249, 0.9);
+  --accent-primary-color: #4F46E5;
+  --accent-secondary-color: #7C3AED;
+  --text-primary-color: #0F172A;
+  --text-secondary-color: #64748B;
+  --border-color-val: rgba(15, 23, 42, 0.06);
+  --bg-orb1: rgba(99, 102, 241, 0.04);
+  --bg-orb2: rgba(139, 92, 246, 0.04);
 }
 
 @layer base {
-  html, body {
+
+  html,
+  body {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
-  
+
   body {
     font-family: 'Outfit', sans-serif;
     background-color: var(--color-bgMain);
     color: var(--color-textPrimary);
     overflow: hidden;
     /* Add a subtle glowing background orb effect */
-    background-image: 
-        radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 25%),
-        radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 25%);
+    background-image:
+      radial-gradient(circle at 15% 50%, var(--bg-orb1), transparent 25%),
+      radial-gradient(circle at 85% 30%, var(--bg-orb2), transparent 25%);
   }
 }
 

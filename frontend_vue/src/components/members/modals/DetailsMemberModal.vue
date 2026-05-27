@@ -19,10 +19,10 @@ const getBadgeClass = (level) => {
 <template>
   <div class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
     <!-- Backdrop -->
-    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" @click="emit('close')"></div>
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-md" @click="emit('close')"></div>
     
     <!-- Modal Content -->
-    <div class="relative w-full max-w-2xl bg-bgSidebar border border-borderColor rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-full">
+    <div class="relative w-full max-w-2xl glass-panel shadow-2xl overflow-hidden flex flex-col max-h-full">
       <!-- Header -->
       <div class="p-6 border-b border-borderColor flex justify-between items-center bg-white/5">
         <h2 class="text-xl font-bold text-white flex items-center gap-2">

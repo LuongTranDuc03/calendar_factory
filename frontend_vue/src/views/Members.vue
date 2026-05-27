@@ -6,6 +6,7 @@ import DetailsMemberModal from '../components/members/modals/DetailsMemberModal.
 import AddMemberModal from '../components/members/modals/AddMemberModal.vue'
 import EditMemberModal from '../components/members/modals/EditMemberModal.vue'
 import DeleteMemberModal from '../components/members/modals/DeleteMemberModal.vue'
+import memberService from '../services/memberService'
 
 const props = defineProps({
   memberType: {
@@ -27,24 +28,71 @@ const sortOrder = ref('asc')
 
 const selectedMember = ref(null)
 
-const mockMembers = [
-  { id: "SV001", name: "Nguyễn Văn A", semester: "Kỳ 6", level: "Chính thức", major: "Web", position: "Dev", role: "Leader", email: "nva@ptpm.edu.vn", phone: "0987654321", address: "123 Cầu Giấy, Hà Nội", hometown: "Thái Bình", gpa: 3.8, projects: ["Quản lý nhà hàng", "Web bán hàng online"], status: "Đang hoạt động" },
-  { id: "SV002", name: "Trần Thị B", semester: "Kỳ 4", level: "lv 3", major: "Mobile", position: "Dev", role: "Mentor", email: "ttb@ptpm.edu.vn", phone: "0912345678", address: "456 Xuân Thủy, Hà Nội", hometown: "Nam Định", gpa: 3.6, projects: ["App đặt xe", "Quản lý Khách sạn"], status: "Đang hoạt động" },
-  { id: "SV003", name: "Lê Văn C", semester: "Kỳ 3", level: "lv 2", major: "AI", position: "Dev", role: "Member", email: "lvc@ptpm.edu.vn", phone: "0901234567", address: "789 Hồ Tùng Mậu, Hà Nội", hometown: "Nghệ An", gpa: 3.5, projects: ["Nhận diện khuôn mặt"], status: "Đang hoạt động" },
-  { id: "SV004", name: "Phạm Thị D", semester: "Kỳ 2", level: "lv 1", major: "Web", position: "Test", role: "Member", email: "ptd@ptpm.edu.vn", phone: "0934567890", address: "321 Mỹ Đình, Hà Nội", hometown: "Thanh Hóa", gpa: 3.2, projects: [], status: "Đang hoạt động" },
-  { id: "SV005", name: "Hoàng Văn E", semester: "Kỳ 5", level: "Chính thức", major: "Unity", position: "Dev", role: "Member", email: "hve@ptpm.edu.vn", phone: "0976543210", address: "654 Nguyễn Trãi, Hà Nội", hometown: "Hải Phòng", gpa: 3.9, projects: ["Game sinh tồn 3D", "Mô phỏng thực tế ảo"], status: "Đang hoạt động" }
-]
+// Map backend model to frontend model for UI compatibility
+const mapMemberToFrontend = (m) => {
+  return {
+    dbId: m.id,
+    id: m.studentId, // SV001
+    name: m.fullName,
+    email: m.email,
+    phone: m.phone,
+    major: m.major,
+    semester: m.semester,
+    level: m.level,
+    gpa: m.gpa,
+    role: m.role,
+    position: m.position,
+    address: m.address,
+    currentAddress: m.address, // For Form bindings
+    hometown: m.hometown,
+    projects: m.projects ? m.projects.split(',').map(p => p.trim()).filter(p => p) : [],
+    status: m.status || 'Đang hoạt động',
+    leaveDate: m.leaveDate,
+    color: m.color
+  }
+}
 
-onMounted(() => {
-  setTimeout(() => {
-    members.value = mockMembers
+// Map frontend UI model to backend format
+const mapMemberToBackend = (m) => {
+  const projectsStr = Array.isArray(m.projects) 
+    ? m.projects.join(', ') 
+    : (m.projects || '')
+
+  return {
+    id: m.dbId || null,
+    studentId: m.id,
+    fullName: m.name,
+    email: m.email,
+    phone: m.phone,
+    major: m.major,
+    semester: m.semester,
+    level: m.level,
+    gpa: parseFloat(m.gpa) || 0.0,
+    role: m.role,
+    position: m.position,
+    address: m.currentAddress || m.address || '',
+    hometown: m.hometown,
+    projects: projectsStr,
+    status: m.status || 'Đang hoạt động',
+    leaveDate: m.leaveDate,
+    color: m.color || 'bg-blue-500/20 text-blue-300 border-blue-500/30'
+  }
+}
+
+onMounted(async () => {
+  try {
+    const response = await memberService.getAllMembers()
+    members.value = response.data.map(mapMemberToFrontend)
+  } catch (error) {
+    console.error('Error fetching members:', error)
+  } finally {
     loading.value = false
-  }, 500)
+  }
 })
 
-const uniqueMajors = computed(() => [...new Set(members.value.map(m => m.major))])
-const uniqueSemesters = computed(() => [...new Set(members.value.map(m => m.semester))].sort())
-const uniqueLevels = computed(() => [...new Set(members.value.map(m => m.level))])
+const uniqueMajors = computed(() => [...new Set(members.value.map(m => m.major).filter(m => m))])
+const uniqueSemesters = computed(() => [...new Set(members.value.map(m => m.semester).filter(s => s))].sort())
+const uniqueLevels = computed(() => [...new Set(members.value.map(m => m.level).filter(l => l))])
 
 const handleSort = (key) => {
   if (sortKey.value === key) {
@@ -113,24 +161,18 @@ const closeAddModal = () => {
   isAddModalOpen.value = false
 }
 
-const submitAddMember = (newMemberData) => {
-  if (!newMemberData.id || !newMemberData.name) {
-    alert("Vui lòng nhập Mã Sinh viên và Họ và tên!")
-    return
-  }
+const submitAddMember = async (newMemberData) => {
+  try {
+    const backendData = mapMemberToBackend(newMemberData)
+    const response = await memberService.createMember(backendData)
+    const frontendData = mapMemberToFrontend(response.data)
 
-  const projectsArray = newMemberData.projects 
-    ? newMemberData.projects.split(',').map(p => p.trim()).filter(p => p) 
-    : []
-
-  const memberToAdd = {
-    ...newMemberData,
-    gpa: parseFloat(newMemberData.gpa) || 0,
-    projects: projectsArray
+    members.value.unshift(frontendData)
+    closeAddModal()
+  } catch (error) {
+    console.error('Error adding member:', error)
+    alert('Có lỗi xảy ra khi thêm thành viên: ' + (error.response?.data?.message || error.message))
   }
-  
-  members.value.unshift(memberToAdd)
-  closeAddModal()
 }
 
 const isEditModalOpen = ref(false)
@@ -149,29 +191,26 @@ const closeEditModal = () => {
   editingMember.value = {}
 }
 
-const submitEditMember = (editedData) => {
+const submitEditMember = async (editedData) => {
   if (!editedData.id || !editedData.name) {
     alert("Vui lòng nhập Mã Sinh viên và Họ và tên!")
     return
   }
 
-  const index = members.value.findIndex(m => m.id === editedData.id)
-  if (index !== -1) {
-    const projectsArray = editedData.projects 
-      ? editedData.projects.split(',').map(p => p.trim()).filter(p => p) 
-      : []
+  try {
+    const backendData = mapMemberToBackend(editedData)
+    const response = await memberService.updateMember(editedData.dbId, backendData)
+    const frontendData = mapMemberToFrontend(response.data)
 
-    members.value[index] = {
-      ...editedData,
-      gpa: parseFloat(editedData.gpa) || 0,
-      projects: projectsArray,
-      leaveDate: editedData.status === 'Đã nghỉ' 
-        ? (editedData.leaveDate || new Date().toISOString().split('T')[0]) 
-        : ''
+    const index = members.value.findIndex(m => m.dbId === editedData.dbId)
+    if (index !== -1) {
+      members.value[index] = frontendData
     }
+    closeEditModal()
+  } catch (error) {
+    console.error('Error updating member:', error)
+    alert('Có lỗi xảy ra khi cập nhật thành viên: ' + (error.response?.data?.message || error.message))
   }
-  
-  closeEditModal()
 }
 
 const isDeleteModalOpen = ref(false)
@@ -187,11 +226,17 @@ const closeDeleteModal = () => {
   memberToDelete.value = null
 }
 
-const confirmDelete = () => {
-  if (memberToDelete.value) {
-    members.value = members.value.filter(m => m.id !== memberToDelete.value.id)
+const confirmDelete = async () => {
+  if (!memberToDelete.value) return
+
+  try {
+    await memberService.deleteMember(memberToDelete.value.dbId)
+    members.value = members.value.filter(m => m.dbId !== memberToDelete.value.dbId)
+    closeDeleteModal()
+  } catch (error) {
+    console.error('Error deleting member:', error)
+    alert('Có lỗi xảy ra khi xóa thành viên: ' + (error.response?.data?.message || error.message))
   }
-  closeDeleteModal()
 }
 
 defineExpose({
@@ -211,20 +256,25 @@ defineExpose({
       :uniqueMajors="uniqueMajors"
       :uniqueSemesters="uniqueSemesters"
       :uniqueLevels="uniqueLevels"
+      :showAddButton="memberType !== 'members-alumni'"
+      @add-member="openAddModal"
     />
     
     <!-- Table -->
-    <MemberTable 
-      :members="processedMembers"
-      :loading="loading"
-      :memberType="memberType"
-      :sortKey="sortKey"
-      :sortOrder="sortOrder"
-      @sort="handleSort"
-      @openDetails="openDetails"
-      @openEditModal="openEditModal"
-      @openDeleteModal="openDeleteModal"
-    />
+    <transition name="fade-table" mode="out-in">
+      <MemberTable 
+        :key="memberType"
+        :members="processedMembers"
+        :loading="loading"
+        :memberType="memberType"
+        :sortKey="sortKey"
+        :sortOrder="sortOrder"
+        @sort="handleSort"
+        @openDetails="openDetails"
+        @openEditModal="openEditModal"
+        @openDeleteModal="openDeleteModal"
+      />
+    </transition>
 
     <!-- Modals -->
     <DetailsMemberModal v-if="selectedMember" :member="selectedMember" @close="closeDetails" />
@@ -236,6 +286,20 @@ defineExpose({
 </template>
 
 <style scoped>
+/* Table Transition */
+.fade-table-enter-active,
+.fade-table-leave-active {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.fade-table-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.fade-table-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
 /* Custom scrollbar for table and modal */
 .overflow-x-auto::-webkit-scrollbar,
 .overflow-y-auto::-webkit-scrollbar {

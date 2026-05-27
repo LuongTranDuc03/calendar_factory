@@ -10,7 +10,11 @@ const props = defineProps({
   sortKey: String,
   uniqueMajors: Array,
   uniqueSemesters: Array,
-  uniqueLevels: Array
+  uniqueLevels: Array,
+  showAddButton: {
+    type: Boolean,
+    default: true
+  }
 })
 
 const emit = defineEmits([
@@ -18,7 +22,8 @@ const emit = defineEmits([
   'update:filterMajor',
   'update:filterSemester',
   'update:filterLevel',
-  'update:sortKey'
+  'update:sortKey',
+  'add-member'
 ])
 
 const hasActiveFilters = computed(() => {
@@ -36,16 +41,24 @@ const resetFilters = () => {
 
 <template>
   <div class="p-5 border-b border-borderColor flex flex-col lg:flex-row justify-between gap-4">
-    <!-- Search Bar -->
-    <div class="flex items-center bg-black/20 border border-borderColor rounded-xl px-4 py-2.5 w-full lg:w-80 transition-colors focus-within:border-accentPrimary">
-      <i class='bx bx-search text-textSecondary text-xl mr-2'></i>
-      <input 
-        :value="searchQuery" 
-        @input="emit('update:searchQuery', $event.target.value)" 
-        type="text" 
-        placeholder="Tìm kiếm theo tên, mã SV..." 
-        class="bg-transparent border-none text-textPrimary text-[0.95rem] w-full outline-none placeholder:text-textSecondary" 
-      />
+    <!-- Left Section: Add Button & Search Bar -->
+    <div class="flex items-center gap-3 w-full lg:w-auto">
+      <button v-if="showAddButton" @click="emit('add-member')" class="relative z-40 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient text-white font-semibold text-[0.95rem] transition-all shadow-[0_4px_15px_rgba(99,102,241,0.3)] hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(99,102,241,0.4)] shrink-0">
+        <i class="bx bx-user-plus text-lg"></i>
+        <span class="hidden sm:inline">Thêm thành viên</span>
+      </button>
+
+      <!-- Search Bar -->
+      <div class="flex items-center bg-black/20 border border-borderColor rounded-xl px-3 py-2 w-full lg:w-64 xl:w-62 transition-colors focus-within:border-accentPrimary">
+        <i class='bx bx-search text-textSecondary text-xl mr-2'></i>
+        <input 
+          :value="searchQuery" 
+          @input="emit('update:searchQuery', $event.target.value)" 
+          type="text" 
+          placeholder="Tìm kiếm theo tên, mã SV..." 
+          class="bg-transparent border-none text-textPrimary text-[0.95rem] w-full outline-none placeholder:text-textSecondary" 
+        />
+      </div>
     </div>
 
     <!-- Filters -->
